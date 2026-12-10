@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import Script from "next/script";
+import { REPORT_PRICE, REPORT_PRICE_DISPLAY } from "@/lib/constants";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "TrueK Inspection",
   description:
-    "Get a Certified Vehicle History Report for just $69. Get your report now. Original and Actual Vehicle History Reports. Guaranteed Safe Checkout.",
+    `Get a Certified Vehicle History Report for just ${REPORT_PRICE_DISPLAY}. Get your report now. Original and Actual Vehicle History Reports. Guaranteed Safe Checkout.`,
   verification: {
     google: "TBbs3ucxUopm3Q_jtWwm5llzVUZtSovZxUftwF8wMC8",
   },
@@ -68,7 +69,7 @@ const jsonLd = {
       image: "https://www.truekinspection.com/logo.png",
       url: "https://www.truekinspection.com/",
       email: "contact@truekinspection.com",
-      priceRange: "$69",
+      priceRange: REPORT_PRICE_DISPLAY,
       areaServed: {
         "@type": "Country",
         name: "United States",
@@ -94,7 +95,7 @@ const jsonLd = {
       offers: {
         "@type": "Offer",
         url: "https://www.truekinspection.com/#pricing",
-        price: "69.00",
+        price: REPORT_PRICE,
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
         description:
@@ -119,7 +120,7 @@ const jsonLd = {
       about: { "@id": "https://www.truekinspection.com/#organization" },
       primaryImageOfPage: "https://www.truekinspection.com/logo.png",
       description:
-        "Get a certified vehicle history report for $69, covering DMV title history, safety recalls, and accident information.",
+        `Get a certified vehicle history report for ${REPORT_PRICE_DISPLAY}, covering DMV title history, safety recalls, and accident information.`,
     },
     {
       "@type": "BreadcrumbList",
